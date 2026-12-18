@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% from "macros.html" import badge, csrf, money, stats as stat_cards, fields, status_select %}
+{% block content %}<h2>My expenses</h2><p class="sub">Submit a claim, then follow its status here.</p>
+{{ stat_cards(stats) }}
+<form class="card" method="post" action="{{ url_for('create_expense') }}">{{ csrf() }}<h3>New expense</h3>{{ fields(form) }}<button class="pri">Submit expense</button></form>
+<div class="card"><form class="filters" method="get">{{ status_select(status) }}</form>
+<div class="wrap"><table><thead><tr><th>Date</th><th>Category</th><th>Description</th><th class="n">Amount</th><th>Status</th><th></th></tr></thead><tbody>
+{% for e in rows %}<tr><td>{{ e.expense_date }}</td><td>{{ e.category }}</td><td>{{ e.description }}</td><td class="n">{{ money(e.amount) }}</td>
+<td>{{ badge(e.status) }}{% if e.reject_reason %}<span class="why">Reason: {{ e.reject_reason }}</span>{% endif %}</td>
+<td>{% if e.status == 'PENDING' %}<a class="btn sm" href="{{ url_for('edit_expense', eid=e.id) }}">Edit</a>{% endif %}</td></tr>
+{% else %}<tr><td colspan="6" class="empty">No expenses match this view.</td></tr>{% endfor %}</tbody></table></div></div>{% endblock %}

@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% from "macros.html" import badge, csrf, money, status_select %}
+{% block content %}<h2>Expense requests</h2><p class="sub">Review claims submitted by employees.</p>
+<div class="card"><form class="filters" method="get">{{ status_select(status) }}</form>
+<div class="wrap"><table><thead><tr><th>Employee</th><th>Date</th><th>Category</th><th>Description</th><th class="n">Amount</th><th>Status</th><th></th></tr></thead><tbody>
+{% for e in rows %}<tr><td>{{ e.employee_name }}</td><td>{{ e.expense_date }}</td><td>{{ e.category }}</td><td>{{ e.description }}</td><td class="n">{{ money(e.amount) }}</td>
+<td>{{ badge(e.status) }}{% if e.reject_reason %}<span class="why">Reason: {{ e.reject_reason }}</span>{% endif %}</td>
+<td>{% if e.status == 'PENDING' %}
+<form method="post" action="{{ url_for('approve', eid=e.id) }}" class="inline">{{ csrf() }}<input type="hidden" name="back" value="{{ status }}"><button class="sm ok">Approve</button></form>
+<form method="post" action="{{ url_for('reject', eid=e.id) }}" class="inline" style="margin-top:6px">{{ csrf() }}<input type="hidden" name="back" value="{{ status }}"><input name="reason" placeholder="Reason" required><button class="sm no">Reject</button></form>
+{% endif %}</td></tr>
+{% else %}<tr><td colspan="7" class="empty">No expenses match this view.</td></tr>{% endfor %}</tbody></table></div></div>{% endblock %}

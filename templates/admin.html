@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% from "macros.html" import badge, money, stats as stat_cards %}
+{% block content %}<h2>All expenses</h2><p class="sub">Company-wide view. Summaries follow your filters.</p>
+<form class="filters" method="get">
+<label>Employee<select name="employee" onchange="this.form.submit()"><option value="">All employees</option>{% for p in employees %}<option value="{{ p.id }}" {{ 'selected' if f.employee == p.id|string }}>{{ p.name }}</option>{% endfor %}</select></label>
+<label>Category<select name="category" onchange="this.form.submit()"><option value="">All categories</option>{% for c in CATEGORIES %}<option {{ 'selected' if f.category == c }}>{{ c }}</option>{% endfor %}</select></label>
+<label>Status<select name="status" onchange="this.form.submit()"><option value="">All statuses</option>{% for s in STATUSES %}<option {{ 'selected' if f.status == s }}>{{ s }}</option>{% endfor %}</select></label></form>
+{{ stat_cards(stats) }}
+<div class="card"><h3>Spend by category</h3>{% for c, v in by_cat.items() %}<div class="catrow"><span>{{ c }}</span><div><div class="bar" style="width:{{ (v / max_cat * 100)|round(1) }}%"></div></div><span>{{ money(v) }}</span></div>
+{% else %}<div class="empty">Nothing to summarise yet.</div>{% endfor %}</div>
+<div class="card wrap"><table><thead><tr><th>Employee</th><th>Date</th><th>Category</th><th>Description</th><th class="n">Amount</th><th>Status</th><th>Reviewed by</th></tr></thead><tbody>
+{% for e in rows %}<tr><td>{{ e.employee_name }}</td><td>{{ e.expense_date }}</td><td>{{ e.category }}</td><td>{{ e.description }}</td><td class="n">{{ money(e.amount) }}</td>
+<td>{{ badge(e.status) }}{% if e.reject_reason %}<span class="why">Reason: {{ e.reject_reason }}</span>{% endif %}</td><td>{{ e.reviewer_name or '' }}</td></tr>
+{% else %}<tr><td colspan="7" class="empty">No expenses match these filters.</td></tr>{% endfor %}</tbody></table></div>{% endblock %}

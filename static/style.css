@@ -1,0 +1,38 @@
+:root{--bg:#f4f6f8;--surf:#fff;--ink:#16222c;--mute:#5d6b78;--line:#dde3e9;--acc:#1f5eff;--ok:#0f7a4a;--okbg:#dff5e9;--no:#b3261e;--nobg:#fbe3e1;--wait:#8a5a00;--waitbg:#fdf0d2}
+@media (prefers-color-scheme:dark){:root{--bg:#0f161c;--surf:#17212a;--ink:#e8eef3;--mute:#93a3b1;--line:#263441;--acc:#6b95ff;--ok:#5fd39a;--okbg:#12301f;--no:#ff8a80;--nobg:#3a1a18;--wait:#f2c46a;--waitbg:#3a2d0e}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+header{display:flex;align-items:center;gap:16px;padding:12px 20px;background:var(--surf);border-bottom:1px solid var(--line);flex-wrap:wrap}
+header form{margin:0}.brand{font-weight:600;font-size:18px;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:8px;margin-right:auto}
+.brand i{width:10px;height:22px;background:var(--acc);border-radius:2px;display:inline-block}
+nav{display:flex;gap:14px}nav a{color:var(--mute);text-decoration:none}nav a:hover{color:var(--ink)}
+.who{color:var(--mute);font-size:13px}
+main{max-width:1020px;margin:0 auto;padding:20px}
+h2{font-size:20px;margin:0 0 4px}h3{font-size:16px;margin:0 0 12px}.sub{color:var(--mute);margin:0 0 18px}
+.card{background:var(--surf);border:1px solid var(--line);border-radius:8px;padding:16px;margin-bottom:16px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:16px}
+.stat{background:var(--surf);border:1px solid var(--line);border-left-width:4px;border-radius:6px;padding:12px 14px}
+.stat b{display:block;font-size:22px;font-weight:600}.stat span{color:var(--mute);font-size:13px}
+.stat.PENDING{border-left-color:var(--wait)}.stat.APPROVED{border-left-color:var(--ok)}.stat.REJECTED{border-left-color:var(--no)}.stat.ALL{border-left-color:var(--acc)}
+label{display:block;font-size:13px;color:var(--mute);margin-bottom:10px}
+input,select,textarea{display:block;width:100%;margin-top:4px;padding:8px 10px;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px}
+input:focus,select:focus,textarea:focus,button:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 14px}
+button,.btn{font:inherit;cursor:pointer;border-radius:6px;padding:8px 14px;border:1px solid var(--line);background:var(--surf);color:var(--ink);text-decoration:none;display:inline-block}
+button.pri{background:var(--acc);color:#fff;border-color:var(--acc);font-weight:500}
+button.ok{color:var(--ok);border-color:var(--ok)}button.no{color:var(--no);border-color:var(--no)}
+.sm{padding:4px 10px;font-size:13px}
+.filters{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:12px}.filters label{margin:0;min-width:150px;flex:1}
+.wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:640px}
+th{text-align:left;font-weight:500;color:var(--mute);font-size:13px;padding:8px;border-bottom:1px solid var(--line)}
+td{padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.n{text-align:right;font-variant-numeric:tabular-nums}
+.b{display:inline-block;padding:1px 9px;border-radius:99px;font-size:12px;font-weight:600}
+.b.PENDING{background:var(--waitbg);color:var(--wait)}.b.APPROVED{background:var(--okbg);color:var(--ok)}.b.REJECTED{background:var(--nobg);color:var(--no)}
+.why{display:block;color:var(--no);font-size:12px;margin-top:3px;max-width:240px}
+.empty{padding:28px;text-align:center;color:var(--mute)}
+.flash{padding:10px 14px;border-radius:6px;margin-bottom:12px}.flash.ok{background:var(--okbg);color:var(--ok)}.flash.error{background:var(--nobg);color:var(--no)}
+.bar{height:8px;background:var(--acc);border-radius:4px;min-width:2px}
+.catrow{display:flex;align-items:center;gap:10px;margin-bottom:6px}.catrow span:first-child{width:130px}.catrow div{flex:1}.catrow span:last-child{width:110px;text-align:right}
+.inline{display:flex;gap:6px;align-items:center;margin:0}.inline input{margin:0;width:150px;padding:4px 8px}
+.auth{max-width:380px;margin:6vh auto;padding:0 16px}

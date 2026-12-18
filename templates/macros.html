@@ -1,0 +1,13 @@
+{% macro badge(s) %}<span class="b {{ s }}">{{ s }}</span>{% endmacro %}
+{% macro csrf() %}<input type="hidden" name="csrf" value="{{ csrf_token() }}">{% endmacro %}
+{% macro money(n) %}₹{{ "{:,.2f}".format(n) }}{% endmacro %}
+{% macro stats(s) %}<div class="stats">
+{% for k, label in [("ALL","All claims"),("PENDING","Pending"),("APPROVED","Approved"),("REJECTED","Rejected")] %}
+<div class="stat {{ k }}"><b>{{ money(s[k].sum) }}</b><span>{{ label }} ({{ s[k].n }})</span></div>{% endfor %}</div>{% endmacro %}
+{% macro fields(e) %}<div class="grid">
+<label>Amount (₹)<input name="amount" type="number" step="0.01" min="0.01" required value="{{ e.amount or '' }}"></label>
+<label>Category<select name="category">{% for c in CATEGORIES %}<option {{ 'selected' if c == e.category }}>{{ c }}</option>{% endfor %}</select></label>
+<label>Date<input name="expense_date" type="date" required value="{{ e.expense_date or today() }}"></label></div>
+<label>Description<textarea name="description" rows="2" required>{{ e.description or '' }}</textarea></label>{% endmacro %}
+{% macro status_select(sel, all_label="All statuses") %}<label>Status<select name="status" onchange="this.form.submit()">
+<option value="">{{ all_label }}</option>{% for s in STATUSES %}<option {{ 'selected' if s == sel }}>{{ s }}</option>{% endfor %}</select></label>{% endmacro %}

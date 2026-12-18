@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% from "macros.html" import money %}
+{% block content %}<h2>Employees</h2><p class="sub">Everyone with a SpendWise account.</p>
+<div class="card wrap"><table><thead><tr><th>Name</th><th>Email</th><th>Role</th><th class="n">Claims</th><th class="n">Total claimed</th></tr></thead><tbody>
+{% for p in people %}<tr><td>{{ p.name }}</td><td>{{ p.email }}</td><td>{{ p.role }}</td><td class="n">{{ p.n }}</td><td class="n">{{ money(p.total) }}</td></tr>{% endfor %}</tbody></table></div>{% endblock %}

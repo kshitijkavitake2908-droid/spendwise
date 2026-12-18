@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% from "macros.html" import badge, money %}
+{% block content %}<h2>Expense history</h2><p class="sub">Claims a manager has already decided.</p>
+<div class="card wrap"><table><thead><tr><th>Date</th><th>Category</th><th>Description</th><th class="n">Amount</th><th>Status</th><th>Reviewed by</th></tr></thead><tbody>
+{% for e in rows %}<tr><td>{{ e.expense_date }}</td><td>{{ e.category }}</td><td>{{ e.description }}</td><td class="n">{{ money(e.amount) }}</td>
+<td>{{ badge(e.status) }}{% if e.reject_reason %}<span class="why">Reason: {{ e.reject_reason }}</span>{% endif %}</td><td>{{ e.reviewer_name or '' }}</td></tr>
+{% else %}<tr><td colspan="6" class="empty">Nothing decided yet.</td></tr>{% endfor %}</tbody></table></div>{% endblock %}

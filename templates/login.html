@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% from "macros.html" import csrf %}
+{% block content %}<div class="auth"><p class="sub">Submit, review and track expense claims.</p>
+<form class="card" method="post">{{ csrf() }}<h3>Log in</h3>
+<label>Email<input name="email" type="email" required autocomplete="email"></label>
+<label>Password<input name="password" type="password" required autocomplete="current-password"></label>
+<button class="pri" style="width:100%">Log in</button>
+<p class="sub" style="margin:12px 0 0">New employee? <a href="{{ url_for('register') }}">Create an account</a></p></form>
+<div class="card sub" style="font-size:13px"><b style="color:var(--ink)">Demo accounts</b><br>Employee: employee@spendwise.com / employee123<br>Manager: manager@spendwise.com / manager123<br>Admin: admin@spendwise.com / admin123</div></div>{% endblock %}

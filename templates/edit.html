@@ -1,0 +1,3 @@
+{% extends "base.html" %}{% from "macros.html" import csrf, fields %}
+{% block content %}<h2>Edit expense</h2><p class="sub">Only pending expenses can be changed.</p>
+<form class="card" method="post">{{ csrf() }}{{ fields(e) }}<button class="pri">Save changes</button> <a class="btn" href="{{ url_for('employee_home') }}">Cancel</a></form>{% endblock %}
